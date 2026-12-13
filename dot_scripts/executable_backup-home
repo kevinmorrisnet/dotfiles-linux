@@ -11,6 +11,7 @@ restic backup /home/kevin \
   --exclude="/home/kevin/.local/share/Trash" \
   --exclude="*.tmp" \
   --exclude="*.log" \
+  --exclude="clab-*" \
   --verbose
 
 restic forget \

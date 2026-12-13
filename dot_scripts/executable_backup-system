@@ -2,7 +2,7 @@
 export RESTIC_REPOSITORY="sftp:nas:/backups/ubuntu-7050/system"
 export RESTIC_PASSWORD_FILE="$HOME/.restic-password"
 
-sudo -E restic backup / \
+sudo restic -r "$RESTIC_REPOSITORY" --password-file "$RESTIC_PASSWORD_FILE" backup / \
   --exclude=/proc \
   --exclude=/sys \
   --exclude=/dev \
@@ -15,7 +15,7 @@ sudo -E restic backup / \
   --one-file-system \
   --verbose
 
-sudo -E restic forget \
+sudo restic -r "$RESTIC_REPOSITORY" --password-file "$RESTIC_PASSWORD_FILE" forget \
   --keep-daily 7 \
   --keep-weekly 4 \
   --keep-monthly 6 \
