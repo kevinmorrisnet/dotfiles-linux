@@ -1,6 +1,7 @@
 #!/bin/bash
-export RESTIC_REPOSITORY="sftp:nas:/backups/ubuntu-7050/home"
+export RESTIC_REPOSITORY="sftp:nas:/backups/phanes/home"
 export RESTIC_PASSWORD_FILE="$HOME/.restic-password"
+echo "[$(date)] Starting home backup..."  # start time in the log
 
 restic backup /home/kevin \
   --exclude="/home/kevin/.cache" \
@@ -12,10 +13,10 @@ restic backup /home/kevin \
   --exclude="*.tmp" \
   --exclude="*.log" \
   --exclude="clab-*" \
-  --verbose
+  --verbose && echo "[$(date)] Home backup complete."  # only prints if the backup succeeded
 
 restic forget \
   --keep-daily 7 \
   --keep-weekly 4 \
   --keep-monthly 6 \
-  --prune
+  --prune && echo "[$(date)] Prune complete."  # only prints if cleanup succeeded

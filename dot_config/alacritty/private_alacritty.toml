@@ -14,7 +14,7 @@ family = "UbuntuMono Nerd Font"
 [window]
 decorations = "Full"
 position = { x = 10, y = 10 }
-dimensions = { columns = 120, lines = 80 }
+dimensions = { columns = 120, lines = 40 }
 
 [window.padding]
 x = 7
